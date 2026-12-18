@@ -106,12 +106,17 @@ await env.withSecurityRulesDisabled(async (ctx) => {
 {
   const bkkNow = new Date(Date.now() + 7 * 3600_000);
   const day = (n) => new Date(bkkNow.getTime() + n * 86400_000).toISOString().slice(0, 10);
+  const dayAt = (addMin) => new Date(bkkNow.getTime() + addMin * 60_000).toISOString().slice(0, 10); // วันที่ของเวลานั้น (ข้ามเที่ยงคืนได้)
   const hhmm = (addMin) => new Date(bkkNow.getTime() + addMin * 60_000).toISOString().slice(11, 16);
   const rs = [
     ["r1", day(0), hhmm(60), ["1-3"], "คุณสมชาย", { phone: "081-234-5678", partySize: 4 }],
     ["r2", day(0), "18:00", ["2-1", "2-2"], "คุณมะลิ", { partySize: 10, note: "วันเกิด เตรียมเค้ก" }],
     ["r3", day(0), "19:00", ["2-2"], "คุณบี", {}],
     ["r4", day(1), "12:00", ["3-1"], "คุณแดง", { phone: "089-000-1111" }],
+    // เลยเวลาแล้ว: r5 เลย 45 นาที (ซ่อน), r6 เลย 29 นาที (หายเองในอีก ~1 นาที), r7 เมื่อวาน (ซ่อน)
+    ["r5", dayAt(-45), hhmm(-45), ["1-5"], "คุณเลยเวลา", {}],
+    ["r6", dayAt(-29), hhmm(-29), ["1-6"], "คุณใกล้หมดเวลา", {}],
+    ["r7", day(-1), "18:00", ["1-1"], "คุณเมื่อวาน", {}],
   ];
   await env.withSecurityRulesDisabled(async (ctx) => {
     for (const [id, date, time, tables, name, extra] of rs) {

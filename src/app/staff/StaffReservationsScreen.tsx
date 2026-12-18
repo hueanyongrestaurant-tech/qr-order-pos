@@ -5,11 +5,11 @@ import { StaffHeader } from "./StaffHeader";
 import { FloorPlan, type FloorTableView } from "./FloorPlan";
 import { TABLE_GROUPS, tableShort, tableTitle } from "../tables";
 import {
-  RESERVATION_LIMITS, addDays, bangkokDate, reservationConflicts, reservationError, type Reservation, type ReservationConflict,
+  RESERVATION_LIMITS, activeReservations, addDays, bangkokDate, reservationConflicts, reservationError, type Reservation, type ReservationConflict,
   type ReservationDraft,
 } from "../reservations";
 import {
-  deleteReservation, fetchReservationsOn, newReservationId, saveReservation, useReservationsOn,
+  deleteReservation, fetchReservationsOn, newReservationId, saveReservation, useMinuteClock, useReservationsOn,
 } from "./reservationStore";
 
 // ─── จองโต๊ะ — เลือกวัน → ผังร้านของวันนั้น → แตะโต๊ะ (ได้หลายตัว) → กรอกฟอร์ม | รายการจองของวันอยู่ใต้ผัง ───
@@ -36,8 +36,12 @@ export function StaffReservationsScreen({
   onLangToggle: () => void;
 }) {
   const en = lang === "en";
-  const today = bangkokDate();
-  const { list, state, retry } = useReservationsOn(date);
+  const now = useMinuteClock(); // ขยับทุก 30 วิ — การจองที่เลยเวลา 30 นาทีหายเองโดยไม่ต้องรีโหลด
+  const today = bangkokDate(now);
+  const { list: allOfDay, state, retry } = useReservationsOn(date);
+  // เลยเวลาจองเกิน 30 นาที = ซ่อน (วันที่ผ่านไปแล้วจึงว่าง) | ยังอยู่ใน Firestore จนเครื่องเจ้าของลบเมื่อเก่าเกิน 30 วัน
+  const list = useMemo(() => activeReservations(allOfDay, now), [allOfDay, now]);
+  const hiddenCount = allOfDay.length - list.length;
   const [selected, setSelected] = useState<string[]>([]);
   const [form, setForm] = useState<{ draft: ReservationDraft & { id: string }; isNew: boolean } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
@@ -147,6 +151,11 @@ export function StaffReservationsScreen({
           {error && <p role="alert" className="text-xs text-destructive mb-2">{error}</p>}
           {state === "ok" && list.length === 0 && (
             <p className="text-sm text-muted-foreground py-4 text-center">{en ? "No reservations on this day" : "ยังไม่มีการจองวันนี้"}</p>
+          )}
+          {state === "ok" && hiddenCount > 0 && (
+            <p className="text-xs text-muted-foreground mb-2">
+              {en ? `${hiddenCount} past booking(s) hidden (more than 30 min after the start time)` : `ซ่อน ${hiddenCount} รายการที่เลยเวลาจองเกิน 30 นาทีแล้ว`}
+            </p>
           )}
           <div className="space-y-2">
             {list.map((r) => (
@@ -263,7 +272,7 @@ function ReservationForm({
     fetchReservationsOn(d.date).then((list) => { if (alive) setOtherDay({ date: d.date, list }); }, () => {});
     return () => { alive = false; };
   }, [d.date, pageDate, otherDay?.date]);
-  const others = d.date === pageDate ? pageList : otherDay?.date === d.date ? otherDay.list : [];
+  const others = d.date === pageDate ? pageList : otherDay?.date === d.date ? activeReservations(otherDay.list) : [];
 
   const draft: ReservationDraft & { id: string } = { ...d, partySize: party.trim() === "" ? undefined : Number(party) };
   const invalid = reservationError(draft);

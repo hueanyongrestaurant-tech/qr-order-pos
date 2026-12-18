@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { GripVertical, Plus, Star, Trash2, Utensils } from "lucide-react";
+import { GripVertical, Plus, Search, Star, Trash2, Utensils, X } from "lucide-react";
 import type { Category, Language, MenuAvailability, MenuItem, StaffTab } from "../types";
 import { menuAvailability, menuAvailabilitySetting } from "../utils";
 import { isChoiceClosed, isQuickToggleGroup, requiredGroupAllClosed } from "../menuOptions";
@@ -7,6 +7,7 @@ import { T } from "../translations";
 import { StaffHeader } from "./StaffHeader";
 import { stockLevel, type StockEntry } from "../stock";
 import { allPrepLinks, prepIsOut, type PrepEntry } from "../prep";
+import { menuNameMatches, normalizeSearch } from "../menuSearch";
 import { StaffPrepPanel, type PrepFormValue, type PrepLinks } from "./StaffPrepPanel";
 
 // ─── Drag-to-reorder (mouse + touch via Pointer Events) ──────────────────────
@@ -124,6 +125,7 @@ interface StaffMenuProps {
 
 // แท็บที่เปิดค้างไว้ — จำข้ามการเข้าไปแก้เมนูแล้วกลับมา (คอมโพเนนต์ถูก mount ใหม่)
 let lastSection: "menu" | "prep" = "menu";
+let lastSearch = "";
 
 export function StaffMenuScreen({
   lang, items, onAdd, onEdit, onSetAvailability, onSetChoiceClosed, onDelete, onTabChange, onLogout, onLangToggle, onAskConfirm, categories, onAddCategory, onDeleteCategory, onToggleRecommended, onReorderRecommended, onReorderCategories, onReorderMenuItems,
@@ -132,6 +134,10 @@ export function StaffMenuScreen({
   const t = T[lang];
   const [section, setSectionState] = useState<"menu" | "prep">(lastSection);
   const setSection = (next: "menu" | "prep") => { lastSection = next; setSectionState(next); };
+  // คำค้นจำไว้ตอนไปหน้าแก้เมนูแล้วกลับมา (หน้านี้ถูกถอดออกระหว่างนั้น)
+  const [search, setSearchState] = useState(lastSearch);
+  const setSearch = (next: string) => { lastSearch = next; setSearchState(next); };
+  const searching = normalizeSearch(search) !== "";
   const [newCatEn, setNewCatEn] = useState("");
   const [newCatTh, setNewCatTh] = useState("");
 
@@ -181,6 +187,30 @@ export function StaffMenuScreen({
         </div>
 
         {section === "menu" && (
+          <div className="relative mb-3">
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Escape") setSearch(""); }}
+              placeholder={lang === "en" ? "Search menu (Thai or English)" : "ค้นหาเมนู (ไทยหรืออังกฤษ)"}
+              aria-label={lang === "en" ? "Search menu" : "ค้นหาเมนู"}
+              className="w-full h-11 bg-card border-2 border-border rounded-xl pl-9 pr-10 text-sm text-foreground outline-none focus:border-primary [&::-webkit-search-cancel-button]:hidden"
+            />
+            {search !== "" && (
+              <button
+                onClick={() => setSearch("")}
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted"
+                aria-label={lang === "en" ? "Clear search" : "ล้างคำค้น"}
+              >
+                <X size={16} />
+              </button>
+            )}
+          </div>
+        )}
+
+        {section === "menu" && !searching && (
         <button
           onClick={onAdd}
           className="w-full mb-4 bg-primary text-primary-foreground py-3 rounded-xl font-semibold text-sm hover:bg-primary/90 transition-all active:scale-95 flex items-center justify-center gap-2"
@@ -205,7 +235,49 @@ export function StaffMenuScreen({
           />
         )}
 
-        {section === "menu" && (<>
+        {section === "menu" && searching && (() => {
+          // ผลค้นหา: ทุกหมวด ลำดับเดิม หัวข้อ = ชื่อหมวด | ลากเรียงปิดไว้ (ลากในรายการที่กรองแล้วจะเรียงผิด)
+          const groups = sortedCategories
+            .map((cat) => ({
+              cat,
+              catItems: items
+                .filter((i) => i.categoryId === cat.id && menuNameMatches(i.name, search))
+                .sort((a, b) => (a.order ?? 999999) - (b.order ?? 999999) || a.name.en.localeCompare(b.name.en)),
+            }))
+            .filter((g) => g.catItems.length > 0);
+          const total = groups.reduce((n, g) => n + g.catItems.length, 0);
+          return (
+            <>
+              <p className="text-xs text-muted-foreground mb-3" role="status">
+                {total === 0
+                  ? (lang === "en" ? `No menu item matches "${search.trim()}"` : `ไม่พบเมนูที่ตรงกับ "${search.trim()}"`)
+                  : (lang === "en" ? `${total} item(s) found` : `พบ ${total} เมนู`)}
+              </p>
+              {groups.map(({ cat, catItems }) => (
+                <CategoryMenuItemsList
+                  key={cat.id}
+                  lang={lang}
+                  t={t}
+                  cat={cat}
+                  catItems={catItems}
+                  dragDisabled
+                  onReorderMenuItems={onReorderMenuItems}
+                  onToggleRecommended={onToggleRecommended}
+                  onSetAvailability={onSetAvailability}
+                  onSetChoiceClosed={onSetChoiceClosed}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
+                  onAskConfirm={onAskConfirm}
+                  stockMap={stockMap}
+                  prepMap={prepMap}
+                  stockEnabled={stockEnabled}
+                />
+              ))}
+            </>
+          );
+        })()}
+
+        {section === "menu" && !searching && (<>
         {/* เมนูแนะนำ (แถบแรกของหน้าสั่ง) — ติดดาวที่เมนูด้านล่าง แล้วลาก Grip เรียงลำดับตรงนี้ */}
         <div className="bg-card border border-border rounded-xl p-3 mb-4">
           <h3 className="font-semibold text-foreground text-sm mb-1 flex items-center gap-1.5">
@@ -418,12 +490,13 @@ function RecommendedStar({ lang, on, onClick }: { lang: Language; on: boolean; o
 // เพื่อให้เรียก useDragReorder ได้อย่างถูกต้องตาม Rules of Hooks (1 instance ต่อ 1 หมวดหมู่)
 function CategoryMenuItemsList({
   lang, t, cat, catItems, onReorderMenuItems, onToggleRecommended, onSetAvailability, onSetChoiceClosed, onEdit, onDelete, onAskConfirm,
-  stockMap, prepMap, stockEnabled,
+  stockMap, prepMap, stockEnabled, dragDisabled,
 }: {
   lang: Language;
   t: (typeof T)["en"];
   cat: Category;
   catItems: (MenuItem & { active?: boolean })[];
+  dragDisabled?: boolean; // ผลค้นหา — ไม่มีที่จับลาก
   onReorderMenuItems: (categoryId: string, orderedIds: string[]) => void;
   onToggleRecommended: (item: MenuItem) => void;
   onSetAvailability: (item: MenuItem, availability: MenuAvailability) => void;
@@ -458,6 +531,7 @@ function CategoryMenuItemsList({
               } ${itemDrag.dragId === item.id ? "shadow-lg ring-2 ring-primary/40 relative z-10" : ""}`}
             style={{ touchAction: itemDrag.dragId ? "none" : undefined }}
           >
+            {!dragDisabled && (
             <button
               onPointerDown={itemDrag.startDrag(item.id)}
               className="text-muted-foreground hover:text-foreground cursor-grab active:cursor-grabbing flex-shrink-0 touch-none"
@@ -465,6 +539,7 @@ function CategoryMenuItemsList({
             >
               <GripVertical size={16} />
             </button>
+            )}
             <div className="flex-1 min-w-0">
               <div className="font-medium text-foreground text-sm truncate">
                 {lang === "en" ? item.name.en : item.name.th}

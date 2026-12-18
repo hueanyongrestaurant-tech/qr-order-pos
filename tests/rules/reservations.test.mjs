@@ -6,7 +6,7 @@ import { assertFails, assertSucceeds, initializeTestEnvironment } from "@firebas
 import { collection, deleteDoc, doc, getDoc, getDocs, query, setDoc, updateDoc, where } from "firebase/firestore";
 import { setTestDb } from "./shim/firebase.mjs";
 import {
-  addDays, bangkokDate, reservationAlerts, reservationConflicts, reservationCutoff, reservationError, upcomingReservationByTable,
+  activeReservations, addDays, bangkokDate, isReservationActive, reservationAlerts, reservationConflicts, reservationCutoff, reservationError, upcomingReservationByTable,
 } from "../../src/app/reservations";
 import {
   deleteReservation, deleteReservationsBefore, fetchReservationsOn, newReservationId, saveReservation,
@@ -50,9 +50,12 @@ test("validation: name and start time required, the rest optional", () => {
 
 test("front-page alerts: today + tomorrow by Bangkok date, flips exactly at Thai midnight", () => {
   const list = [R("t1", "2026-11-13", "19:00", ["1-1"]), R("t0", "2026-11-13", "12:00", ["1-2"]), R("m1", "2026-11-14", "18:00", ["2-1"]), R("d2", "2026-11-15", "18:00", ["2-2"])];
+  const noon = reservationAlerts(list, bkk("2026-11-13", "11:00"));
+  assert.deepEqual(noon.todayList.map((r) => r.id), ["t0", "t1"]); // เรียงตามเวลา
+  assert.deepEqual(reservationAlerts(list, bkk("2026-11-13", "12:31")).todayList.map((r) => r.id), ["t1"]); // t0 เลย 30 นาทีแล้ว
   const before = reservationAlerts(list, new Date("2026-11-13T16:59:00Z")); // 23:59 ไทย วันที่ 13
   assert.equal(before.today, "2026-11-13");
-  assert.deepEqual(before.todayList.map((r) => r.id), ["t0", "t1"]); // เรียงตามเวลา
+  assert.deepEqual(before.todayList.map((r) => r.id), []); // ของวันนี้หมดเวลาหมดแล้ว
   assert.deepEqual(before.tomorrowList.map((r) => r.id), ["m1"]); // เห็นของพรุ่งนี้ตั้งแต่วันก่อน
   const after = reservationAlerts(list, new Date("2026-11-13T17:01:00Z")); // 00:01 ไทย วันที่ 14
   assert.equal(after.today, "2026-11-14");
@@ -70,6 +73,21 @@ test("picker tag: reservation starting within the next 2 h (or up to 30 min late
   assert.deepEqual([...at("18:30").keys()].sort(), ["1-3", "1-4", "2-1"]);
   assert.deepEqual([...at("18:31").keys()], ["2-1"]);
   assert.ok(at("23:00").has("2-2")); // ข้ามเที่ยงคืน
+});
+
+test("past reservations hide 30 min after the start (Bangkok time); past days show nothing", () => {
+  const r = R("a", "2026-11-13", "18:00", ["1-3"]);
+  assert.equal(isReservationActive(r, bkk("2026-11-13", "18:30")), true);
+  assert.equal(isReservationActive(r, bkk("2026-11-13", "18:31")), false);
+  assert.equal(isReservationActive(r, bkk("2026-11-12", "23:00")), true);
+  // ไม่ขึ้นกับเขตเวลาเครื่อง: 11:30 UTC = 18:30 ไทย
+  assert.equal(isReservationActive(r, new Date("2026-11-13T11:30:00Z")), true);
+  assert.equal(isReservationActive(r, new Date("2026-11-13T11:31:00Z")), false);
+  // จองก่อนเที่ยงคืน ยังอยู่ได้ถึง 00:15 วันถัดไป
+  assert.equal(isReservationActive(R("n", "2026-11-13", "23:45", ["1-1"]), bkk("2026-11-14", "00:15")), true);
+  const day = [R("x", "2026-11-12", "21:00", ["1-1"]), R("y", "2026-11-12", "12:00", ["1-2"])];
+  assert.deepEqual(activeReservations(day, bkk("2026-11-13", "09:00")), []);
+  assert.deepEqual(activeReservations(day, bkk("2026-11-12", "13:00")).map((r) => r.id), ["x"]);
 });
 
 // ─── Firestore (emulator) ───

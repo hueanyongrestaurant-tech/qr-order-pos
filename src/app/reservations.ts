@@ -102,15 +102,24 @@ export function reservationConflicts(
   return out.sort((a, b) => a.gapMinutes - b.gapMinutes || a.table.localeCompare(b.table, undefined, { numeric: true }));
 }
 
-// แถบเตือนหน้าออเดอร์: การจองของวันนี้ + ของพรุ่งนี้ (แสดงตั้งแต่วันก่อน) ตามเวลาไทย
+// ยังไม่หมดเวลา = ตอนนี้ยังไม่เลยเวลาจองเกิน 30 นาที (เวลาไทย) | หมดเวลาแล้วซ่อนทุกที่ (รายการจอง, แถบเตือน, ป้ายในผัง)
+// ไม่ลบทันที — เครื่องเจ้าของลบทิ้งเองเมื่อเก่าเกิน 30 วัน (cleanupOldReservations)
+export function isReservationActive(r: { date: string; time: string }, now: Date = new Date()): boolean {
+  return reservationStartMinutes(r) - nowMinutes(now) >= -RESERVATION_TAG_GRACE_MINUTES;
+}
+export const activeReservations = <R extends { date: string; time: string }>(list: R[], now: Date = new Date()): R[] =>
+  list.filter((r) => isReservationActive(r, now));
+
+// แถบเตือนหน้าออเดอร์: การจองของวันนี้ (ที่ยังไม่หมดเวลา) + ของพรุ่งนี้ (แสดงตั้งแต่วันก่อน) ตามเวลาไทย
 export function reservationAlerts(list: Reservation[], now: Date = new Date()) {
   const today = bangkokDate(now);
   const tomorrow = addDays(today, 1);
+  const active = activeReservations(list, now);
   return {
     today,
     tomorrow,
-    todayList: list.filter((r) => r.date === today).sort(byTime),
-    tomorrowList: list.filter((r) => r.date === tomorrow).sort(byTime),
+    todayList: active.filter((r) => r.date === today).sort(byTime),
+    tomorrowList: active.filter((r) => r.date === tomorrow).sort(byTime),
   };
 }
 

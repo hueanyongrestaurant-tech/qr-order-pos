@@ -554,6 +554,9 @@ export default function App() {
   const [lang, setLang] = useState<Language>("th");
   const langRef = useRef(lang);
   useEffect(() => { langRef.current = lang; }, [lang]);
+  // <html lang> ตามภาษาที่เลือก (th/en) — เดิมตั้งตายตัว "en" ทำให้ Chrome คิดว่าหน้าเป็นอังกฤษแล้วแปลชื่อเมนูไทยมั่ว
+  // (ข้าวซอย → "ข้าวขยะ") | กันแปลอีกชั้นด้วย translate="no" + notranslate ใน index.html
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   const isFirstOrdersSnapshotRef = useRef(true);
   const [view, setView] = useState<View>(() => {
     if (!initialTableFromUrl) return "staff-login"; // ฝั่งพนักงาน: effect ของ onAuthStateChanged จะจัดหน้าที่ถูกต้องให้เอง
