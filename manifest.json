@@ -1,0 +1,471 @@
+{
+ "kind": "menu-photos-backup",
+ "version": 1,
+ "createdAt": "2026-12-20T22:57:21.768Z",
+ "items": {
+  "1786811714326-s1n7b": {
+   "file": "photos/1786811714326-s1n7b.webp",
+   "version": 1795803393503,
+   "nameTh": "ขนมจีนน้ำเงี้ยวซี่โครงหมู",
+   "nameEn": "Kanom Jeen Nam Ngiew (Pork Rib Noodle Soup)",
+   "source": "cache-recovery"
+  },
+  "1786812043928-nv2yr": {
+   "file": "photos/1786812043928-nv2yr.jpg",
+   "version": 1795839575245,
+   "nameTh": "ข้าวซอยไข่ออนเซ็น (ไก่/หมู/เนื้อ)",
+   "nameEn": "Khao Soi with Onsen Egg (Chicken / Pork / Beef)",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786812286692-tl1xr": {
+   "file": "photos/1786812286692-tl1xr.jpg",
+   "version": 1795839596268,
+   "nameTh": "ออเดิร์ฟหละปูน",
+   "nameEn": "Hors d'oeuvres (Northern Style)",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786812384883-hro9m": {
+   "file": "photos/1786812384883-hro9m.jpg",
+   "version": 1795839610065,
+   "nameTh": "แกงฮังเลลำไย",
+   "nameEn": "Northern style Pork curry (Kaeng Hung Ley)",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786812453532-1m54t": {
+   "file": "photos/1786812453532-1m54t.jpg",
+   "version": 1795839621476,
+   "nameTh": "ลาบหมูคั่วเมือง",
+   "nameEn": "Northern style Minced Pork Spicy Salad with Herbs",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786812519388-co5em": {
+   "file": "photos/1786812519388-co5em.jpg",
+   "version": 1795839629491,
+   "nameTh": "ไส้อั่วเฮือนยอง",
+   "nameEn": "Northern Spicy Sausage (Sai Aua)",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786812548859-lt3ld": {
+   "file": "photos/1786812548859-lt3ld.jpg",
+   "version": 1795839635684,
+   "nameTh": "จิ้นส้มหมกไข่",
+   "nameEn": "Baked Sour Sausage in Banana Leaf",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786812577501-muxjm": {
+   "file": "photos/1786812577501-muxjm.jpg",
+   "version": 1795839644132,
+   "nameTh": "ชุดน้ำพริกอ่อง",
+   "nameEn": "Nam Prik Ong Set (Minced-Pork Chili Dip with Tomatoes)",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786812603491-l5j6s": {
+   "file": "photos/1786812603491-l5j6s.jpg",
+   "version": 1795839651012,
+   "nameTh": "ชุดน้ำพริกหนุ่ม",
+   "nameEn": "Nam Prik Num Set (Green Chili Dip)",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786812620913-b27vf": {
+   "file": "photos/1786812620913-b27vf.jpg",
+   "version": 1795839662950,
+   "nameTh": "ชุดจิ้นนึ่งน้ำพริกข่า",
+   "nameEn": "Steamed Beef with Galangal Chili Dip Set",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786813464760-dnwva": {
+   "file": "photos/1786813464760-dnwva.jpg",
+   "version": 1795839674476,
+   "nameTh": "ปีกไก่ทอดน้ำปลา",
+   "nameEn": "Deep fried Chicken wings with Fish sauce",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786813486506-sz5kt": {
+   "file": "photos/1786813486506-sz5kt.jpg",
+   "version": 1795839687594,
+   "nameTh": "เอ็นไก่ทอด",
+   "nameEn": "Deep fried Chicken tendons",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786813513751-helka": {
+   "file": "photos/1786813513751-helka.jpg",
+   "version": 1795839695901,
+   "nameTh": "หมูแดดเดียว",
+   "nameEn": "Deep-fried Sun dried pork",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786894857400-wb48c": {
+   "file": "photos/1786894857400-wb48c.jpg",
+   "version": 1795839708094,
+   "nameTh": "ยำวุ้นเส้นหมูสับ",
+   "nameEn": "Spicy Glass Noodle Salad with Minced Pork",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786894998266-dlx95": {
+   "file": "photos/1786894998266-dlx95.jpg",
+   "version": 1795839719944,
+   "nameTh": "ไข่เจียวลาบ",
+   "nameEn": "Fried Larb Omelet",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786895074439-ufh8m": {
+   "file": "photos/1786895074439-ufh8m.jpg",
+   "version": 1795839728709,
+   "nameTh": "ไข่เจียวสมุนไพร",
+   "nameEn": "Herbal Omelet",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786895212028-od92d": {
+   "file": "photos/1786895212028-od92d.jpg",
+   "version": 1795839737551,
+   "nameTh": "กะหล่ำปลีผัดน้ำปลา",
+   "nameEn": "Stir-fried Cabbage with Fish-sauce",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786895262173-beesi": {
+   "file": "photos/1786895262173-beesi.jpg",
+   "version": 1795839747836,
+   "nameTh": "ผัดผักรวมหมู",
+   "nameEn": "Stir-Fried Mixed Vegetables with Pork",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786895489680-1n975": {
+   "file": "photos/1786895489680-1n975.jpg",
+   "version": 1795839757711,
+   "nameTh": "เห็ดรวมผัดกุ้งสด",
+   "nameEn": "Stir-fried mixed mushroom with shrimp",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786895528557-b6oig": {
+   "file": "photos/1786895528557-b6oig.jpg",
+   "version": 1795839774043,
+   "nameTh": "ข้าวผัด (หมู/ไก่/แหนม)",
+   "nameEn": "Egg Fried Rice (Pork / Chicken / Fermented Pork)",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786895612877-r7i4l": {
+   "file": "photos/1786895612877-r7i4l.jpg",
+   "version": 1795839785490,
+   "nameTh": "ข้าวผัดไส้อั่ว",
+   "nameEn": "Fried Rice with Northern Spicy Sausage (Sai Aua)",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786895675062-x97u9": {
+   "file": "photos/1786895675062-x97u9.jpg",
+   "version": 1795839797735,
+   "nameTh": "ข้าวผัดน้ำพริกหนุ่ม",
+   "nameEn": "Roasted Green Chili Fried Rice",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786895969800-v4z4r": {
+   "file": "photos/1786895969800-v4z4r.jpg",
+   "version": 1795839808981,
+   "nameTh": "ข้าวสวย (จาน)",
+   "nameEn": "Steamed Rice (Plate)",
+   "source": "upload",
+   "temporary": true
+  },
+  "1786896077063-pokvp": {
+   "file": "photos/1786896077063-pokvp.webp",
+   "version": 1795803394329,
+   "nameTh": "น้ำดื่ม (ขวด)",
+   "nameEn": "Drinking water (bottled)",
+   "source": "cache-recovery"
+  },
+  "1786896096865-77v1p": {
+   "file": "photos/1786896096865-77v1p.webp",
+   "version": 1795803394433,
+   "nameTh": "น้ำแร่",
+   "nameEn": "Mineral Water",
+   "source": "cache-recovery"
+  },
+  "1786896125725-t9297": {
+   "file": "photos/1786896125725-t9297.webp",
+   "version": 1795803393624,
+   "nameTh": "โค้ก",
+   "nameEn": "Coke",
+   "source": "cache-recovery"
+  },
+  "1786896148328-f4ync": {
+   "file": "photos/1786896148328-f4ync.webp",
+   "version": 1795803394103,
+   "nameTh": "โซดา",
+   "nameEn": "Soda",
+   "source": "cache-recovery"
+  },
+  "1786896165750-v6jwy": {
+   "file": "photos/1786896165750-v6jwy.webp",
+   "version": 1795803394382,
+   "nameTh": "น้ำผึ้งมะนาวโซดา",
+   "nameEn": "Honey Lemon Soda",
+   "source": "cache-recovery"
+  },
+  "1786896185748-35wjh": {
+   "file": "photos/1786896185748-35wjh.webp",
+   "version": 1795803394502,
+   "nameTh": "น้ำลำไย",
+   "nameEn": "Longan Juice",
+   "source": "cache-recovery"
+  },
+  "1786896207829-fi9du": {
+   "file": "photos/1786896207829-fi9du.webp",
+   "version": 1795803394044,
+   "nameTh": "ชาไทย",
+   "nameEn": "Thai Milk Tea",
+   "source": "cache-recovery"
+  },
+  "1786896225898-q4tc0": {
+   "file": "photos/1786896225898-q4tc0.webp",
+   "version": 1795803393979,
+   "nameTh": "ชาเขียว",
+   "nameEn": "Thai Green Milk Tea",
+   "source": "cache-recovery"
+  },
+  "1787030788509-sbvgc": {
+   "file": "photos/1787030788509-sbvgc.webp",
+   "version": 1795803393790,
+   "nameTh": "โค้ก ไลท์",
+   "nameEn": "Coke light",
+   "source": "cache-recovery"
+  },
+  "1787030850400-m844x": {
+   "file": "photos/1787030850400-m844x.webp",
+   "version": 1795803393693,
+   "nameTh": "โค้ก ซีโร่",
+   "nameEn": "Coke zero ",
+   "source": "cache-recovery"
+  },
+  "1787030891488-qcl1w": {
+   "file": "photos/1787030891488-qcl1w.webp",
+   "version": 1795803395343,
+   "nameTh": "สิงห์ เลมอนโซดา",
+   "nameEn": "Singha lemon soda",
+   "source": "cache-recovery"
+  },
+  "1787030959065-z0wtk": {
+   "file": "photos/1787030959065-z0wtk.webp",
+   "version": 1795803395232,
+   "nameTh": "สิงห์ พิงก์เลมอนโซดา",
+   "nameEn": "Singha pink lemon soda",
+   "source": "cache-recovery"
+  },
+  "1787055197020-1r1u2": {
+   "file": "photos/1787055197020-1r1u2.webp",
+   "version": 1795803395419,
+   "nameTh": "เสาวรส โซดา",
+   "nameEn": "Passion fruit soda",
+   "source": "cache-recovery"
+  },
+  "1787055246192-hjf08": {
+   "file": "photos/1787055246192-hjf08.webp",
+   "version": 1795803393430,
+   "nameTh": "กีวี่โซดา",
+   "nameEn": "Kiwi Soda",
+   "source": "cache-recovery"
+  },
+  "1787055300166-c4mze": {
+   "file": "photos/1787055300166-c4mze.webp",
+   "version": 1795803395472,
+   "nameTh": "แอปเปิ้ลโซดา",
+   "nameEn": "Apple Soda",
+   "source": "cache-recovery"
+  },
+  "1787055337913-5513z": {
+   "file": "photos/1787055337913-5513z.webp",
+   "version": 1795803395002,
+   "nameTh": "ลิ้นจี่โซดา",
+   "nameEn": "Lychee Soda",
+   "source": "cache-recovery"
+  },
+  "1787055363955-iy6el": {
+   "file": "photos/1787055363955-iy6el.webp",
+   "version": 1795803393559,
+   "nameTh": "แคนตาลูปโซดา",
+   "nameEn": "Cantaloupe soda",
+   "source": "cache-recovery"
+  },
+  "1787055399507-30eqj": {
+   "file": "photos/1787055399507-30eqj.webp",
+   "version": 1795803395064,
+   "nameTh": "สตรอเบอร์รีโซดา",
+   "nameEn": "Strawberry soda",
+   "source": "cache-recovery"
+  },
+  "1787055454759-ktpwa": {
+   "file": "photos/1787055454759-ktpwa.webp",
+   "version": 1795803394563,
+   "nameTh": "บลูเบอร์รี่โซดา",
+   "nameEn": "Blueberry soda",
+   "source": "cache-recovery"
+  },
+  "1787055490264-t79cs": {
+   "file": "photos/1787055490264-t79cs.webp",
+   "version": 1795803394627,
+   "nameTh": "บลูเลมอนโซดา",
+   "nameEn": "Blue lemon soda",
+   "source": "cache-recovery"
+  },
+  "1787055515240-q8ol5": {
+   "file": "photos/1787055515240-q8ol5.webp",
+   "version": 1795803394686,
+   "nameTh": "บลูฮาวายโซดา",
+   "nameEn": "Blue Hawaii soda",
+   "source": "cache-recovery"
+  },
+  "1787055621355-qjld6": {
+   "file": "photos/1787055621355-qjld6.webp",
+   "version": 1795803394153,
+   "nameTh": "แดงมะนาวโซดา",
+   "nameEn": "Sala-lime  soda",
+   "source": "cache-recovery"
+  },
+  "1787055794885-iekbs": {
+   "file": "photos/1787055794885-iekbs.webp",
+   "version": 1795803394265,
+   "nameTh": "น้ำแข็ง (ถัง)",
+   "nameEn": "Ice (Bucket)",
+   "source": "cache-recovery"
+  },
+  "1787055859398-zwa68": {
+   "file": "photos/1787055859398-zwa68.webp",
+   "version": 1795803394215,
+   "nameTh": "น้ำแข็ง (แก้ว)",
+   "nameEn": "Ice (Glass)",
+   "source": "cache-recovery"
+  },
+  "1788250268770-q2whg": {
+   "file": "photos/1788250268770-q2whg.webp",
+   "version": 1795803393256,
+   "nameTh": "7อัพ สตรอเบอร์รี เลมอนโซดา น้ำตาล 0%",
+   "nameEn": "7Up strawberry lemon soda no sugar",
+   "source": "cache-recovery"
+  },
+  "1788250430793-pm9qb": {
+   "file": "photos/1788250430793-pm9qb.webp",
+   "version": 1795803393072,
+   "nameTh": "7อัพ เลมอนโซดา น้ำตาล 0%",
+   "nameEn": "7Up lemon soda no sugar",
+   "source": "cache-recovery"
+  },
+  "1789379299777-usj7c": {
+   "file": "photos/1789379299777-usj7c.webp",
+   "version": 1795803393362,
+   "nameTh": "กระเทียมโทนดอง",
+   "nameEn": "Pickled single clove garlic ",
+   "source": "cache-recovery"
+  },
+  "1789445978557-3pdco": {
+   "file": "photos/1789445978557-3pdco.webp",
+   "version": 1795803394936,
+   "nameTh": "มินิทเมด สแปลช",
+   "nameEn": "Minute Maid Splash",
+   "source": "cache-recovery"
+  },
+  "1789882291253-ekuy1": {
+   "file": "photos/1789882291253-ekuy1.webp",
+   "version": 1795803395530,
+   "nameTh": "โอเลี้ยง",
+   "nameEn": "O-liang",
+   "source": "cache-recovery"
+  },
+  "1791112758340-m4193": {
+   "file": "photos/1791112758340-m4193.webp",
+   "version": 1795863623955,
+   "nameTh": "ตำขนุน",
+   "nameEn": "Northern Style Jackfruit Salad",
+   "source": "upload"
+  },
+  "1791789645862-g7b08": {
+   "file": "photos/1791789645862-g7b08.webp",
+   "version": 1795803395287,
+   "nameTh": "สิงห์ เลมอนครีมโซดา",
+   "nameEn": " Singha Lemon Cream Soda",
+   "source": "cache-recovery"
+  },
+  "1791863792573-ipms3": {
+   "file": "photos/1791863792573-ipms3.webp",
+   "version": 1795803393852,
+   "nameTh": "โค้ก ออริจินัล น้ำตาลน้อย",
+   "nameEn": "Coke Original Less Sugar ",
+   "source": "cache-recovery"
+  },
+  "1791863888070-srz5n": {
+   "file": "photos/1791863888070-srz5n.webp",
+   "version": 1795803395118,
+   "nameTh": "สไปรท์",
+   "nameEn": "Sprite",
+   "source": "cache-recovery"
+  },
+  "1791864221623-ha68y": {
+   "file": "photos/1791864221623-ha68y.webp",
+   "version": 1795803393921,
+   "nameTh": "ชเวปส์",
+   "nameEn": "Schweppes",
+   "source": "cache-recovery"
+  },
+  "1792213720986-m7fhm": {
+   "file": "photos/1792213720986-m7fhm.webp",
+   "version": 1795803395170,
+   "nameTh": "สิงห์ แดงเลมอนโซดา",
+   "nameEn": "Singha Red Lemon Soda",
+   "source": "cache-recovery"
+  },
+  "1793446752771-7z2ts": {
+   "file": "photos/1793446752771-7z2ts.webp",
+   "version": 1795803394754,
+   "nameTh": "เป๊บซี่ ไม่มีน้ำตาล",
+   "nameEn": "Pepsi Zero sugar",
+   "source": "cache-recovery"
+  },
+  "1793977176216-xtxnb": {
+   "file": "photos/1793977176216-xtxnb.webp",
+   "version": 1795803394876,
+   "nameTh": "พันซ์โซดา",
+   "nameEn": "Fruit Punch Soda",
+   "source": "cache-recovery"
+  },
+  "1794045286915-vn4f9": {
+   "file": "photos/1794045286915-vn4f9.webp",
+   "version": 1795803394807,
+   "nameTh": "ผางประทีป",
+   "nameEn": "Lanna Candle Trays",
+   "source": "cache-recovery"
+  },
+  "1794384542927-m0ir8": {
+   "file": "photos/1794384542927-m0ir8.webp",
+   "version": 1795863547207,
+   "nameTh": "ปูอ่อง",
+   "nameEn": "Northern Thai Grilled Crab Roe",
+   "source": "upload",
+   "temporary": true
+  },
+  "1795945013742-wa2it": {
+   "file": "photos/1795945013742-wa2it.webp",
+   "version": 1795945030978,
+   "nameTh": "น้ำเก๊กฮวย",
+   "nameEn": "Chrysanthemum tea",
+   "source": "upload"
+  }
+ }
+}
